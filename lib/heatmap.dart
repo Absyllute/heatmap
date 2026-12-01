@@ -22,6 +22,8 @@ class Heatmap extends StatelessWidget {
       'JUL', 'AUG', 'SEP',
       'OCT', 'NOV', 'DEC',
     ],
+
+    this.weekStart = 0,
   });
 
   /// [startDate] amd [endDate] are inclusive
@@ -39,6 +41,9 @@ class Heatmap extends StatelessWidget {
   final TextStyle dayLabelStyle;
   final List<String> visibleDayLabels;
   final List<String> visibleMonthLabels;
+
+  /// 0 = Monday, 6 = Sunday
+  final int weekStart;
 
   @override
   Widget build(BuildContext context) {
