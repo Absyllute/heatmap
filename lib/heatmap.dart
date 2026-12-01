@@ -12,6 +12,16 @@ class Heatmap extends StatelessWidget {
     this.cellSize = 14,
     this.cellSpacing = 3,
     this.cellRadius = 3,
+
+    required this.monthLabelStyle,
+    required this.dayLabelStyle,
+    this.visibleDayLabels = const ['MON', '', '', 'THU', '', '', 'SUN'],
+    this.visibleMonthLabels = const [
+      'JAN', 'FEB', 'MAR',
+      'APR', 'MAY', 'JUN',
+      'JUL', 'AUG', 'SEP',
+      'OCT', 'NOV', 'DEC',
+    ],
   });
 
   /// [startDate] amd [endDate] are inclusive
@@ -24,6 +34,11 @@ class Heatmap extends StatelessWidget {
   final double cellSize;
   final double cellSpacing;
   final double cellRadius;
+
+  final TextStyle monthLabelStyle;
+  final TextStyle dayLabelStyle;
+  final List<String> visibleDayLabels;
+  final List<String> visibleMonthLabels;
 
   @override
   Widget build(BuildContext context) {
