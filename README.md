@@ -10,7 +10,7 @@ A GitHub-style contribution heatmap widget for Flutter. Give it a map of dates t
 - Choose any date range, or default to the current year
 - Start the week on any day (Monday to Sunday)
 - Month labels above the grid and weekday labels beside it, both fully customisable (great for other languages)
-- Map values to colours with a simple lookup table, with separate colours for unmapped values and for days with no data
+- Map values to colours with range thresholds (each key is the minimum value for its colour), plus a bright fallback colour that flags missing data
 - Adjustable cell size, spacing, and corner radius
 - Scrolls horizontally when the range is wider than the available space
 - Pure Flutter widgets only. No Material dependency and no native code
@@ -47,10 +47,6 @@ Heatmap(
     3: Colors.green.withValues(alpha: 0.75),
     4: Colors.green,
   },
-  defaultColor: Colors.orange,
-  emptyColor: Colors.grey.shade200,
-  monthLabelStyle: const TextStyle(fontSize: 11),
-  dayLabelStyle: const TextStyle(fontSize: 11),
 )
 ```
 
@@ -66,8 +62,6 @@ Heatmap(
   cellRadius: 5,
   data: data,
   colorSets: colorSets,
-  defaultColor: Colors.orange,
-  emptyColor: Colors.grey.shade200,
   monthLabelStyle: labelStyle,
   dayLabelStyle: labelStyle,
 )
@@ -77,26 +71,25 @@ A full runnable demo is in the [`example`](example) folder.
 
 ## Parameters
 
-| Parameter         | Type                 | Default                         | Description                                                     |
-|-------------------|----------------------|---------------------------------|-----------------------------------------------------------------|
-| `data`            | `Map<DateTime, int>` | required                        | The values to display, keyed by date. Times of day are ignored. |
-| `colorSets`       | `Map<int, Color>`    | required                        | Maps a value to a colour. Matching is exact.                    |
-| `defaultColor`    | `Color`              | required                        | Used when a value has no entry in `colorSets`.                  |
-| `emptyColor`      | `Color`              | required                        | Used for dates that have no entry in `data`.                    |
-| `monthLabelStyle` | `TextStyle`          | required                        | Style of the month labels.                                      |
-| `dayLabelStyle`   | `TextStyle`          | required                        | Style of the weekday labels.                                    |
-| `startDate`       | `DateTime?`          | 1 Jan of the current year       | First date shown (inclusive).                                   |
-| `endDate`         | `DateTime?`          | 31 Dec of the current year      | Last date shown (inclusive).                                    |
-| `cellSize`        | `double`             | `14`                            | Width and height of each cell.                                  |
-| `cellSpacing`     | `double`             | `3`                             | Gap between cells.                                              |
-| `cellRadius`      | `double`             | `3`                             | Corner radius of each cell.                                     |
-| `dayLabels`       | `List<String>`       | `MON, '', '', THU, '', '', SUN` | Seven labels, Monday first. Use `''` to hide one.               |
-| `monthLabels`     | `List<String>`       | `JAN` to `DEC`                  | Twelve labels, January first. Use `''` to hide one.             |
-| `weekStart`       | `int`                | `0`                             | First row of the grid. `0` = Monday, `6` = Sunday.              |
+| Parameter         | Type                 | Default                         | Description                                                                 |
+|-------------------|----------------------|---------------------------------|-----------------------------------------------------------------------------|
+| `data`            | `Map<DateTime, int>` | required                        | The values to display, keyed by date. Times of day are ignored.             |
+| `colorSets`       | `Map<int, Color>`    | required                        | Maps a value to a colour. Each key is the minimum value for that colour.    |
+| `nullColor`       | `Color`              | `Colors.pinkAccent`             | Used for dates with no entry in `data`, or values below every key.          |
+| `monthLabelStyle` | `TextStyle`          | 11px grey                       | Style of the month labels.                                                  |
+| `dayLabelStyle`   | `TextStyle`          | 11px grey                       | Style of the weekday labels.                                                |
+| `startDate`       | `DateTime?`          | 1 Jan of the current year       | First date shown (inclusive).                                               |
+| `endDate`         | `DateTime?`          | 31 Dec of the current year      | Last date shown (inclusive).                                                |
+| `cellSize`        | `double`             | `14`                            | Width and height of each cell.                                              |
+| `cellSpacing`     | `double`             | `3`                             | Gap between cells.                                                          |
+| `cellRadius`      | `double`             | `3`                             | Corner radius of each cell.                                                 |
+| `dayLabels`       | `List<String>`       | `MON, '', '', THU, '', '', SUN` | Seven labels, Monday first. Use `''` to hide one.                           |
+| `monthLabels`     | `List<String>`       | `JAN` to `DEC`                  | Twelve labels, January first. Use `''` to hide one.                         |
+| `weekStart`       | `int`                | `0`                             | First row of the grid. `0` = Monday, `6` = Sunday.                          |
 
 ## Good to know
 
-- **Colour matching is exact.** A value of `7` with colours defined only for `1` to `4` is drawn with `defaultColor`. If your data has a wide range of values, bucket it into levels before passing it in.
+- **Colours are range-based.** Each `colorSets` key is the minimum value for its colour, so `{0: a, 1: b, 30: c}` draws 0 as `a`, 1-29 as `b`, and 30+ as `c`. Always include a `0` key. Dates missing from `data`, and values below the lowest key, use `nullColor`, which is bright pink on purpose so mistakes are obvious.
 - **`dayLabels` is always Monday-first**, whatever `weekStart` is. The labels rotate automatically to follow the rows.
 - **Layout width.** The widget expands to the width it is given and scrolls horizontally inside it. Place it in a normal screen or a `SizedBox` with a width, not inside another horizontal scroller.
 - **Partial first month.** If `startDate` falls mid-month, that month gets no label, because no column contains its 1st.
