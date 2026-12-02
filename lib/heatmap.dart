@@ -7,6 +7,10 @@ class Heatmap extends StatelessWidget {
     required this.endDate,
 
     required this.colorSets,
+
+    required this.defaultColor,
+    required this.emptyColor,
+
     required this.data,
 
     this.cellSize = 14,
@@ -31,6 +35,14 @@ class Heatmap extends StatelessWidget {
   final DateTime endDate;
 
   final Map<int, Color> colorSets;
+
+  /// [defaultColor] is used when there is no colour data defined in [colorSets]
+  final Color defaultColor;
+
+  /// [emptyColor] is used when there is no data in a given date...
+  /// Basically for null data
+  final Color emptyColor;
+
   final Map<DateTime, int> data;
 
   final double cellSize;
