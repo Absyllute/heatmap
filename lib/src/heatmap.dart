@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import 'heatmap_logic.dart';
@@ -45,11 +45,14 @@ class Heatmap extends StatelessWidget {
   /// The default is 31 December of the current year
   final DateTime? endDate;
 
-  /// `colorSets` is used to map data from `data` to a colour.
+  /// Maps a day's value to a colour using ranges. Each key is the minimum
+  /// value for that colour, so `{1: a, 30: b, 60: c}` means 1-29 → a,
+  /// 30-59 → b, and 60+ → c. Values below the lowest key use [defaultColor].
   /// Its recommended to use opacities rather than different hex codes
   final Map<int, Color> colorSets;
 
-  /// [defaultColor] is used when there is no colour data defined in [colorSets]
+  /// [defaultColor] is used when a day has data but its value is below every
+  /// threshold in [colorSets] (for example 0).
   final Color defaultColor;
 
   /// [emptyColor] is used when there is no data in a given date...
@@ -104,6 +107,9 @@ class Heatmap extends StatelessWidget {
 
     final values = normaliseData(data);
 
+    // Highest threshold first, so the first match is the correct range.
+    final thresholds = colorSets.keys.toList()..sort((a, b) => b.compareTo(a));
+
     final monthTexts = [
       for (var w = 0; w < grid.weeks; w++)
         switch (grid.monthStartingIn(w)) {
@@ -146,7 +152,12 @@ class Heatmap extends StatelessWidget {
                     children: [
                       for (var r = 0; r < HeatmapGrid.rows; r++)
                         HeatmapCell(
-                          color: _colorFor(grid.dateAt(w, r), grid, values),
+                          color: _colorFor(
+                            grid.dateAt(w, r),
+                            grid,
+                            values,
+                            thresholds,
+                          ),
                           size: cellSize,
                           spacing: cellSpacing,
                           radius: cellRadius,
@@ -162,9 +173,21 @@ class Heatmap extends StatelessWidget {
   }
 
   /// Null for dates outside the range, which draws a blank placeholder.
-  Color? _colorFor(DateTime date, HeatmapGrid grid, Map<DateTime, int> values) {
+  /// [thresholds] must be sorted descending.
+  Color? _colorFor(
+      DateTime date,
+      HeatmapGrid grid,
+      Map<DateTime, int> values,
+      List<int> thresholds,
+      ) {
     if (!grid.inRange(date)) return null;
+
     final value = values[date];
-    return value == null ? emptyColor : (colorSets[value] ?? defaultColor);
+    if (value == null) return emptyColor;
+
+    for (final threshold in thresholds) {
+      if (value >= threshold) return colorSets[threshold]!;
+    }
+    return defaultColor; // has data, but below the lowest threshold
   }
 }
