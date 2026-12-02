@@ -119,6 +119,7 @@ class Heatmap extends StatelessWidget {
     ];
 
     return Row(
+      mainAxisSize: .min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         DayLabelColumn(
@@ -128,37 +129,33 @@ class Heatmap extends StatelessWidget {
           cellSpacing: cellSpacing,
           style: dayLabelStyle,
         ),
-        Expanded(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Column(
+        Column(
+          mainAxisSize: .min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            MonthLabelRow(
+              labels: monthTexts,
+              columnWidth: cellSize + cellSpacing,
+              style: monthLabelStyle,
+            ),
+            Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                MonthLabelRow(
-                  labels: monthTexts,
-                  columnWidth: cellSize + cellSpacing,
-                  style: monthLabelStyle,
-                ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (var w = 0; w < grid.weeks; w++)
-                      Column(
-                        children: [
-                          for (var r = 0; r < HeatmapGrid.rows; r++)
-                            HeatmapCell(
-                              color: _colorFor(grid.dateAt(w, r), grid, values),
-                              size: cellSize,
-                              spacing: cellSpacing,
-                              radius: cellRadius,
-                            ),
-                        ],
-                      ),
-                  ],
-                ),
+                for (var w = 0; w < grid.weeks; w++)
+                  Column(
+                    children: [
+                      for (var r = 0; r < HeatmapGrid.rows; r++)
+                        HeatmapCell(
+                          color: _colorFor(grid.dateAt(w, r), grid, values),
+                          size: cellSize,
+                          spacing: cellSpacing,
+                          radius: cellRadius,
+                        ),
+                    ],
+                  ),
               ],
             ),
-          ),
+          ],
         ),
       ],
     );
