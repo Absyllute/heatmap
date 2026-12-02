@@ -104,4 +104,4 @@ A full runnable demo is in the [`example`](example) folder.
 
 - **Issues and feature requests:** open an issue on the [repository](https://github.com/absyllute/heatmap).
 - **Contributing:** pull requests are welcome. Please run `dart format .`, `flutter analyze`, and `flutter test` before submitting.
-- **Licence:** see [LICENCE](LICENCE). <!-- TODO: pick licence -->
+- **Licence:** see [LICENCE](LICENSE).
