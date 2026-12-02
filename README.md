@@ -2,7 +2,7 @@
 
 A GitHub-style contribution heatmap widget for Flutter. Give it a map of dates to numbers, and it draws a calendar grid with month labels, weekday labels, and colours you control.
 
-<!-- TODO: add a screenshot or GIF here, e.g. ![Heatmap example](doc/screenshot.png) -->
+![A full-year heatmap](docs/heatmap_full_year.png)
 
 ## Features
 
@@ -32,6 +32,7 @@ import 'package:heatmap/heatmap.dart';
 ## Usage
 
 A minimal example showing the current year:
+![A heatmap with the week starting on Sunday](docs/heatmap_sunday_start.png)
 
 ```dart
 Heatmap(
