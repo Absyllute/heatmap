@@ -102,6 +102,10 @@ class _ExamplePageState extends State<ExamplePage> {
             emptyColor: Colors.grey.shade200,
             monthLabelStyle: labelStyle,
             dayLabelStyle: labelStyle,
+
+            dayLabels: _sundayStart
+                ? ['', '', 'WED', '', '', 'SAT', 'SUN']
+                : ['MON', '', '', 'THU', '', '', 'SUN'],
           ),
         ],
       ),
