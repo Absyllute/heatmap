@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 import 'heatmap_logic.dart';
@@ -22,8 +23,8 @@ class Heatmap extends StatelessWidget {
     this.cellSpacing = 3,
     this.cellRadius = 3,
 
-    required this.monthLabelStyle,
-    required this.dayLabelStyle,
+    this.monthLabelStyle = const TextStyle(fontSize: 11, color: Color(0xFF757575)),
+    this.dayLabelStyle = const TextStyle(fontSize: 11, color: Color(0xFF757575)),
     this.dayLabels = const ['MON', '', '', 'THU', '', '', 'SUN'],
     this.monthLabels = const [
       'JAN', 'FEB', 'MAR',

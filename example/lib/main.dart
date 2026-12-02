@@ -51,7 +51,6 @@ class _ExamplePageState extends State<ExamplePage> {
   @override
   Widget build(BuildContext context) {
     final green = Colors.green.shade700;
-    final labelStyle = TextStyle(fontSize: 11, color: Colors.grey.shade600);
 
     // Opacities of one colour, as the docs recommend.
     final colorSets = <int, Color>{
@@ -76,8 +75,6 @@ class _ExamplePageState extends State<ExamplePage> {
             colorSets: colorSets,
             defaultColor: Colors.orange,
             emptyColor: Colors.grey.shade200,
-            monthLabelStyle: labelStyle,
-            dayLabelStyle: labelStyle,
           ),
           const SizedBox(height: 32),
           Text('Custom range, last 6 months',
@@ -100,8 +97,6 @@ class _ExamplePageState extends State<ExamplePage> {
             colorSets: colorSets,
             defaultColor: Colors.orange,
             emptyColor: Colors.grey.shade200,
-            monthLabelStyle: labelStyle,
-            dayLabelStyle: labelStyle,
 
             dayLabels: _sundayStart
                 ? ['', '', 'WED', '', '', 'SAT', 'SUN']
