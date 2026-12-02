@@ -73,8 +73,7 @@ class _ExamplePageState extends State<ExamplePage> {
           Heatmap(
             data: _data,
             colorSets: colorSets,
-            defaultColor: Colors.orange,
-            emptyColor: Colors.grey.shade200,
+            nullColor: Colors.grey.shade200,
           ),
           const SizedBox(height: 32),
           Text('Custom range, last 6 months',
@@ -95,8 +94,7 @@ class _ExamplePageState extends State<ExamplePage> {
             cellRadius: 5,
             data: _data,
             colorSets: colorSets,
-            defaultColor: Colors.orange,
-            emptyColor: Colors.grey.shade200,
+            nullColor: Colors.grey.shade200,
 
             dayLabels: _sundayStart
                 ? ['', '', 'WED', '', '', 'SAT', 'SUN']

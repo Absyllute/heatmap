@@ -14,8 +14,7 @@ class Heatmap extends StatelessWidget {
 
     required this.colorSets,
 
-    required this.defaultColor,
-    required this.emptyColor,
+    this.nullColor = Colors.pinkAccent, // Intentionally bright
 
     required this.data,
 
@@ -46,18 +45,17 @@ class Heatmap extends StatelessWidget {
   final DateTime? endDate;
 
   /// Maps a day's value to a colour using ranges. Each key is the minimum
-  /// value for that colour, so `{1: a, 30: b, 60: c}` means 1-29 → a,
-  /// 30-59 → b, and 60+ → c. Values below the lowest key use [defaultColor].
-  /// Its recommended to use opacities rather than different hex codes
+  /// value for that colour, so `{0: a, 1: b, 30: c}` means 0 → a, 1-29 → b,
+  /// and 30+ → c. Values below the lowest key use [nullColor], so include
+  /// a `0` key.
   final Map<int, Color> colorSets;
 
-  /// [defaultColor] is used when a day has data but its value is below every
-  /// threshold in [colorSets] (for example 0).
-  final Color defaultColor;
-
-  /// [emptyColor] is used when there is no data in a given date...
-  /// Basically for null data
-  final Color emptyColor;
+  /// [nullColor] is used when there is no data in a given date...
+  /// Basically for null data. This is intentionally bright pink for
+  /// error handling since `null` shouldn't be a value in your [data].
+  ///
+  /// Make sure you set a different colour for `0` in your [colorSets]
+  final Color nullColor;
 
   /// `data` is the actual data the widget uses to generate the heatmap
   /// THe first element in the Map should be the same as [startDate] or
@@ -183,11 +181,11 @@ class Heatmap extends StatelessWidget {
     if (!grid.inRange(date)) return null;
 
     final value = values[date];
-    if (value == null) return emptyColor;
+    if (value == null) return nullColor;
 
     for (final threshold in thresholds) {
       if (value >= threshold) return colorSets[threshold]!;
     }
-    return defaultColor; // has data, but below the lowest threshold
+    return nullColor; // has data, but below the lowest threshold
   }
 }
