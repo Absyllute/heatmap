@@ -78,7 +78,10 @@ class Heatmap extends StatelessWidget {
   final TextStyle dayLabelStyle;
 
   /// Defines the labels shown on the days of the week
-  /// Set to and empty string to hide a label
+  /// Set to and empty string to hide a label.
+  ///
+  /// Remember to change the labels depending on what you set
+  /// [weekStart] as.
   final List<String> dayLabels;
 
   /// Defines the labels shown on the months of the year in the Heatmap
