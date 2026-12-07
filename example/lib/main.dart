@@ -67,8 +67,10 @@ class _ExamplePageState extends State<ExamplePage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Default range (this year)',
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            'Default range (this year)',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 12),
           Heatmap(
             data: _data,
@@ -76,8 +78,10 @@ class _ExamplePageState extends State<ExamplePage> {
             nullColor: Colors.grey.shade200,
           ),
           const SizedBox(height: 32),
-          Text('Custom range, last 6 months',
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            'Custom range, last 6 months',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: const Text('Week starts on Sunday'),
@@ -88,7 +92,8 @@ class _ExamplePageState extends State<ExamplePage> {
           Heatmap(
             startDate: DateTime(now.year, now.month - 6, now.day),
             endDate: now,
-            weekStart: _sundayStart ? 6 : 0, // 0 = Monday, 6 = Sunday
+            weekStart: _sundayStart ? 6 : 0,
+            // 0 = Monday, 6 = Sunday
             cellSize: 18,
             cellSpacing: 4,
             cellRadius: 5,
@@ -103,10 +108,22 @@ class _ExamplePageState extends State<ExamplePage> {
 
           const SizedBox(height: 12),
 
-          Text('Custom legend',
-              style: Theme.of(context).textTheme.titleMedium),
+          Text('Custom legend', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
-          HeatmapLegend(colorSets: colorSets)
+          HeatmapLegend(colorSets: colorSets),
+
+          HeatmapLegend(
+            cellRadius: 3,
+            colorSets: <int, Color>{
+              1: Colors.green.shade700.withValues(alpha: 0.25),
+              2: Colors.green.shade700.withValues(alpha: 0.5),
+              3: Colors.green.shade700.withValues(alpha: 0.75),
+              4: Colors.green.shade700,
+            },
+            cellSize: 14,
+            cellSpacing: 3,
+            labelStyle: TextStyle(fontSize: 11, color: Color(0xFF757575)),
+          ),
         ],
       ),
     );

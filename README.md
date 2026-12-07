@@ -1,6 +1,6 @@
 # Heatmap
 
-A GitHub-style heatmap widget for Flutter. Give it a map of dates to numbers, and it
+A GitHub-style heatmap widget for Flutter ( With extras **;)** ). Give it a map of dates to numbers, and it
 draws a calendar grid with month labels, weekday labels, and colours that you control.
 
 ![A full-year heatmap](docs/heatmap_full_year.png)
@@ -35,7 +35,6 @@ import 'package:heatmap/heatmap.dart';
 ## Usage
 
 A minimal example showing the current year:
-![A heatmap with the week starting on Sunday](docs/heatmap_sunday_start.png)
 
 ```dart
 Heatmap
@@ -53,6 +52,8 @@ colorSets: {
 },
 )
 ```
+
+![A full-year heatmap](docs/heatmap_full_year.png)
 
 A custom range that starts the week on Sunday, with larger cells:
 
@@ -73,6 +74,9 @@ labelStyle
 ,
 )
 ```
+![A heatmap with the week starting on Sunday](docs/heatmap_sunday_start.png)
+
+
 
 A full runnable demo is in the [`example`](example) folder.
 
@@ -93,6 +97,26 @@ A full runnable demo is in the [`example`](example) folder.
 | `dayLabels`       | `List<String>`       | `MON, '', '', THU, '', '', SUN` | Seven labels, Monday first. Use `''` to hide one.                        |
 | `monthLabels`     | `List<String>`       | `JAN` to `DEC`                  | Twelve labels, January first. Use `''` to hide one.                      |
 | `weekStart`       | `int`                | `0`                             | First row of the grid. `0` = Monday, `6` = Sunday.                       |
+
+## Extra widgets
+`Heatmap` comes with an extra widget for showing the colours:
+
+```dart
+HeatmapLegend(
+  cellRadius: 3,
+  colorSets: <int, Color>{
+    1: Colors.green.shade700.withValues(alpha: 0.25),
+    2: Colors.green.shade700.withValues(alpha: 0.5),
+    3: Colors.green.shade700.withValues(alpha: 0.75),
+    4: Colors.green.shade700,
+  },
+  cellSize: 14,
+  cellSpacing: 3,
+  labelStyle: TextStyle(fontSize: 11, color: Color(0xFF757575)),
+),
+```
+
+![An example of the heatmap legend](docs/heatmap_legend.png)
 
 ## Good to know
 
