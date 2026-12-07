@@ -1,22 +1,21 @@
 # Heatmap
 
-A GitHub-style contribution heatmap widget for Flutter. Give it a map of dates to numbers, and it
-draws a calendar grid with month labels, weekday labels, and colours you control.
+A GitHub-style heatmap widget for Flutter. Give it a map of dates to numbers, and it
+draws a calendar grid with month labels, weekday labels, and colours that you control.
 
 ![A full-year heatmap](docs/heatmap_full_year.png)
 
 ## Features
 
 - Calendar grid with one column per week and one row per weekday
-- Choose any date range, or default to the current year
+- Customisable date range. (Defaults to the current year)
 - Start the week on any day (Monday to Sunday)
-- Month labels above the grid and weekday labels beside it, both fully customisable (great for other
-  languages)
+- Month labels above the grid and weekday labels beside it by default, both fully customisable
 - Map values to colours with range thresholds (each key is the minimum value for its colour), plus a
   bright fallback colour that flags missing data
 - Adjustable cell size, spacing, and corner radius
-- Scrolls horizontally when the range is wider than the available space
-- Pure Flutter widgets only. No Material dependency and no native code
+- A separate `HeatmapLegend` widget for showing examples of the colours
+- Pure Flutter widgets only. No Material dependency and no native code :)
 
 ## Getting started
 
@@ -103,8 +102,6 @@ A full runnable demo is in the [`example`](example) folder.
   purpose so mistakes are obvious.
 - **`dayLabels` is always Monday-first**, whatever `weekStart` is. The labels rotate automatically
   to follow the rows.
-- **Layout width.** The widget expands to the width it is given and scrolls horizontally inside it.
-  Place it in a normal screen or a `SizedBox` with a width, not inside another horizontal scroller.
 - **Partial first month.** If `startDate` falls mid-month, that month gets no label, because no
   column contains its 1st.
 - **Asserts.** In debug builds, `dayLabels` must have 7 entries, `monthLabels` must have 12,
@@ -113,7 +110,7 @@ A full runnable demo is in the [`example`](example) folder.
 ## Additional information
 
 - **Issues and feature requests:** open an issue on
-  the [repository](https://github.com/absyllute/heatmap).
+  the [repo](https://github.com/absyllute/heatmap).
 - **Contributing:** pull requests are welcome. Please run `dart format .`, `flutter analyze`, and
   `flutter test` before submitting.
 - **Licence:** see [LICENCE](LICENSE).
