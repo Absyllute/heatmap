@@ -100,6 +100,13 @@ class _ExamplePageState extends State<ExamplePage> {
                 ? ['', '', 'WED', '', '', 'SAT', 'SUN']
                 : ['MON', '', '', 'THU', '', '', 'SUN'],
           ),
+
+          const SizedBox(height: 12),
+
+          Text('Custom legend',
+              style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          HeatmapLegend(colorSets: colorSets)
         ],
       ),
     );
