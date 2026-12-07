@@ -6,7 +6,7 @@ draws a calendar grid with month labels, weekday labels, and colours that you co
 ![A full-year heatmap](docs/heatmap_full_year.png)
 
 ## Features
-
+---
 - Calendar grid with one column per week and one row per weekday
 - Customisable date range. (Defaults to the current year)
 - Start the week on any day (Monday to Sunday)
@@ -18,7 +18,7 @@ draws a calendar grid with month labels, weekday labels, and colours that you co
 - Pure Flutter widgets only. No Material dependency and no native code :)
 
 ## Getting started
-
+---
 Add the package to your `pubspec.yaml`:
 
 ```yaml
@@ -33,46 +33,54 @@ import 'package:heatmap/heatmap.dart';
 ```
 
 ## Usage
+---
 
-A minimal example showing the current year:
+### A minimal example showing the current year:
 
 ```dart
-Heatmap
-(
-data: {
-DateTime(2026, 1, 1): 1,
-DateTime(2026, 1, 2): 3,
-DateTime(2026, 1, 5): 4,
-},
-colorSets: {
-1: Colors.green.withValues(alpha: 0.25),
-2: Colors.green.withValues(alpha: 0.5),
-3: Colors.green.withValues(alpha: 0.75),
-4: Colors.green,
-},
+Heatmap(
+  data: {
+    DateTime(2026, 1, 1): 1,
+    DateTime(2026, 1, 2): 3,
+    DateTime(2026, 1, 5): 4,
+  },
+  colorSets: {
+    1: Colors.green.withValues(alpha: 0.25),
+    2: Colors.green.withValues(alpha: 0.5),
+    3: Colors.green.withValues(alpha: 0.75),
+    4: Colors.green,
+  },
 )
 ```
 
 ![A full-year heatmap](docs/heatmap_full_year.png)
 
-A custom range that starts the week on Sunday, with larger cells:
+### A custom range that starts the week on Sunday, with larger cells:
 
 ```dart
-Heatmap
-(
-startDate: DateTime(2026, 6, 1),
-endDate: DateTime(2026, 11, 30),
-weekStart: 6, // 0 = Monday, 6 = Sunday
-cellSize: 18,
-cellSpacing: 4,
-cellRadius: 5,
-data: data,
-colorSets: colorSets,
-monthLabelStyle: labelStyle,
-dayLabelStyle:
-labelStyle
-,
-)
+Heatmap(
+  startDate: DateTime(now.year, now.month - 6, now.day),
+  endDate: DateTime.now(),
+  
+  // 0 = Monday, 6 = Sunday
+  weekStart: _sundayStart ? 6 : 0,
+
+  cellSize: 18,
+  cellSpacing: 4,
+  cellRadius: 5,
+  data: _data,
+  colorSets: <int, Color>{
+    1: Colors.green.shade700.withValues(alpha: 0.25),
+    2: Colors.green.shade700.withValues(alpha: 0.5),
+    3: Colors.green.shade700.withValues(alpha: 0.75),
+    4: Colors.green.shade700,
+  },
+  nullColor: Colors.grey.shade200,
+
+  dayLabels: _sundayStart
+    ? ['', '', 'WED', '', '', 'SAT', 'SUN']
+    : ['MON', '', '', 'THU', '', '', 'SUN'],
+),
 ```
 ![A heatmap with the week starting on Sunday](docs/heatmap_sunday_start.png)
 
@@ -81,7 +89,7 @@ labelStyle
 A full runnable demo is in the [`example`](example) folder.
 
 ## Parameters
-
+---
 | Parameter         | Type                 | Default                         | Description                                                              |
 |-------------------|----------------------|---------------------------------|--------------------------------------------------------------------------|
 | `data`            | `Map<DateTime, int>` | required                        | The values to display, keyed by date. Times of day are ignored.          |
@@ -99,6 +107,7 @@ A full runnable demo is in the [`example`](example) folder.
 | `weekStart`       | `int`                | `0`                             | First row of the grid. `0` = Monday, `6` = Sunday.                       |
 
 ## Extra widgets
+---
 `Heatmap` comes with an extra widget for showing the colours:
 
 ```dart
@@ -119,6 +128,7 @@ HeatmapLegend(
 ![An example of the heatmap legend](docs/heatmap_legend.png)
 
 ## Good to know
+---
 
 - **Colours are range-based.** Each `colorSets` key is the minimum value for its colour, so
   `{0: a, 1: b, 30: c}` draws 0 as `a`, 1-29 as `b`, and 30+ as `c`. Always include a `0` key. Dates
@@ -132,6 +142,7 @@ HeatmapLegend(
   `weekStart` must be 0 to 6, and `endDate` must not be before `startDate`.
 
 ## Additional information
+---
 
 - **Issues and feature requests:** open an issue on
   the [repo](https://github.com/absyllute/heatmap).
