@@ -53,8 +53,6 @@ Heatmap(
 )
 ```
 
-![A full-year heatmap](docs/heatmap_full_year.png)
-
 ### A custom range that starts the week on Sunday, with larger cells:
 
 ```dart
